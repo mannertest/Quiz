@@ -57,9 +57,10 @@ main{position:relative;background:var(--night);color:#fff}
 .like{min-height:46px;padding:6px 16px;font-size:14px}.like[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .fill{background:var(--ink);border-color:var(--ink);color:#fff;width:100%}
 button.fill:hover,a.fill:hover{background:var(--red);border-color:var(--red)}
+.pic .fig{width:118px;height:156px;border:0}.done .pic .fig{width:98px;height:130px;top:84px}.fb,.done .fa{display:none}.done .fb{display:inline}
 @media(min-width:760px){
  #play,#play.done{display:grid;grid-template-columns:1.35fr 1fr;min-height:max(100svh,640px)}
- .pic,.done .pic{height:auto;min-height:100%}.pic>img{position:absolute;inset:0}.pic .sub{inset:auto 36px 36px auto;width:170px;height:226px}
+ .pic,.done .pic{height:auto;min-height:100%}.pic>img{position:absolute;inset:0}.pic .sub,.done .pic .sub{inset:auto 36px 36px auto;width:170px;height:226px}
  .pic::after,.done .pic::after{inset:60% 0 0;background:linear-gradient(#1a111300,#1a111399)}
  .ask,.done .ask{margin:0;border-radius:0;padding:40px clamp(28px,4vw,64px);justify-content:center}
  .ask h2{font-size:clamp(32px,3.5vw,52px)}.done .ask h2{font-size:26px}.top{padding:20px 28px 50px}.top.q{right:42.55%}.row h1{font-size:24px}.mark{left:28px;bottom:28px;font-size:120px}}
@@ -117,10 +118,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </div></section>
 <footer><div class="in">
   <p>グループ6「大人のマナー検定」グループワーク発表用の仮イメージです。企業の公式サイトではなく、企画、商品、サービスの内容はすべて提案段階の案です。写真はイメージで、写っている商品やブランドは企画と関係ありません。</p>
-  <p>マナーは地域や相手、場所によって異なる場合があります。たとえば、お店の小上がりのように段が高い所では、後ろ向きに靴を脱いでもかまわないとされます。</p>
+  <p>マナーは地域や相手、場所によって異なる場合があります。</p>
   <details><summary>解説の参考にしたページ</summary><ul>
-    <li><a href="https://www.daily.co.jp/society/life/2025/06/23/0019143325.shtml">服装：ポケットのふた（デイリースポーツ）</a></li>
-    <li><a href="https://allabout.co.jp/gm/gc/220695">足元：靴の脱ぎ方（All About）</a></li>
+    <li><a href="https://dime.jp/genre/359377/">服装：ネクタイの柄（@DIME）</a></li>
+    <li><a href="https://allabout.co.jp/gm/gc/196752">足元：革靴の内羽根と外羽根（All About）</a></li>
     <li><a href="https://www.enjoytokyo.jp/article/107741/">持ち物：カウンター寿司の作法（レッツエンジョイ東京）</a></li>
     <li><a href="https://tokubai.co.jp/news/articles/3875">身だしなみ：お悔やみの場のメイク（トクバイニュース）</a></li>
     <li><a href="https://oggi.jp/7001372">お金・書き方：招待状の返信（Oggi.jp）</a></li>
@@ -150,15 +151,17 @@ table:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBw
 <script>
 {
 const $=i=>document.getElementById(i);
-const ALT={tailor:'スーツを着た売り場のマネキン',shoeshop:'革靴が並ぶ売り場の棚',counter:'カウンターで料理を仕上げる職人の手',lip:'鏡の前で口紅を持つ手',sweets:'箱に並んだ色とりどりのマカロン',letter:'封筒とペン'};
+const ALT={tailor:'斜めストライプのネクタイを締めたマネキン',shoeshop:'革靴が並ぶ売り場の棚',counter:'カウンターで料理を仕上げる職人の手',lip:'鏡の前で口紅を持つ手',sweets:'箱に並んだ色とりどりのマカロン',letter:'封筒とペン'};
 const Q=[
- {g:'tailor',o:'22% 60%',f:'服装',t:'着こなしマスター',c:'スーツで取引先のビルに入ったら',q:'ポケットのふたは、|外に出したまま',ok:0,w:'ふた（フラップ）は、もともと雨やほこりよけ。屋外では出し、屋内では中にしまうのが本来の作法です。左右で片方だけ出ているのは、だらしなく見えます。',i:'長く着られるスーツ',v:'採寸、お直し、着こなしの相談',p:'紳士・婦人服売り場'},
- {g:'shoeshop',o:'100% 80%',f:'足元',t:'足元マスター',c:'靴を脱いで上がる訪問先で',q:'靴を後ろ向きに|脱いで上がる',ok:0,w:'靴の向きがそろって便利に見えますが、迎えてくれる人にお尻を向けてしまいます。前を向いて脱ぎ、上がってから斜めにかがんで靴をそろえます。',i:'脱ぎはきしやすい革靴',v:'足のサイズ計測、お手入れ相談',p:'靴・靴下売り場'},
+ {g:'tailor',o:'22% 60%',f:'服装',t:'着こなしマスター',c:'海外のお客さまとの商談に',q:'斜めストライプの|ネクタイで行く',ok:0,w:'「レジメンタルタイ」と呼ばれ、もとは英国の軍隊で所属を示した柄。今も大学や団体のしるしになっていることがあり、仲間だと誤解されることも。無地や小さなドット柄なら安心です。',i:'どこでも使える無地のネクタイ',v:'スーツに合わせた色選び、結び方の相談',p:'紳士・婦人服売り場'},
+ {g:'shoeshop',o:'100% 80%',f:'足元',t:'足元マスター',c:'上司の結婚式に、黒い革靴で',q:'「外羽根」の|革靴をはいて行く',ok:0,w:'ひもを通す革が、甲の上に乗っているのが「外羽根」。はきやすい反面、カジュアルとされます。式典では、革が甲の下に入る「内羽根」を。普段の仕事なら外羽根で問題ありません。',i:'内羽根の黒い革靴',v:'足のサイズ計測、靴選びの相談',p:'靴・靴下売り場'},
  {g:'counter',o:'46% 60%',f:'持ち物',t:'持ち物マスター',c:'取引先と、カウンター寿司で会食',q:'座る前に、|腕時計を外す',ok:1,w:'カウンターはヒノキなど、やわらかく高価な一枚板のことも。こすって傷をつけないための、お店への気づかいです。',i:'大切に使いたい腕時計',v:'ベルト調整、電池交換の相談',p:'服飾雑貨売り場'},
  {g:'lip',o:'52% 50%',f:'身だしなみ',t:'身だしなみマスター',c:'お通夜に行く前のメイクで',q:'口紅を塗らず、|リップクリームだけ',ok:1,w:'「片化粧（かたげしょう）」と呼ばれる、お悔やみの場の控えめなメイクです。口紅をつけるなら、色がうっすらつく程度にします。',i:'控えめな色のリップ',v:'場面に合わせたメイク相談',p:'化粧品売り場'},
  {g:'sweets',o:'72% 60%',f:'贈り物',t:'手土産マスター',c:'喪中の、お世話になった方に',q:'お歳暮を贈る',ok:1,w:'お歳暮はお祝いではなく、1年の感謝を伝えるもの。忌明けを待ち、紅白の水引ではなく白無地の掛け紙で贈ります。',i:'お歳暮のお菓子',v:'白無地の掛け紙、落ち着いた包装',p:'ギフト・食品売り場'},
  {g:'letter',o:'50% 70%',f:'お金・書き方',t:'礼儀マスター',c:'結婚式の招待状の返信に',q:'お祝いの言葉に|「、」「。」をつける',ok:0,w:'句読点は「区切り」や「終わり」を連想させるため、お祝いの文では避けます。代わりに、空白や改行で読みやすくします。',i:'長く使える万年筆',v:'名入れ、筆記具の相談',p:'文具・贈答売り場'}
 ];
+const SHOE=(()=>{const sole='<path d="M56 8Q82 8 84 40Q86 62 88 82Q88 118 56 118Q24 118 24 82Q26 62 28 40Q30 8 56 8Z" fill="#33272a"/><path d="M56 16Q74 16 75 38Q70 46 56 46Q42 46 37 38Q38 16 56 16Z" fill="#8b6f5c"/>',lace='<path d="M48 52H64M48 60H64M48 68H64" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',cap='<path d="M27 98Q56 88 85 98" fill="none" stroke="#a08c8f" stroke-width="2"/>',t=(x)=>`<text x="56" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#231a1c">${x}</text>`;
+ return`<svg class="sub fig" viewBox="0 0 112 148" role="img" aria-label="外羽根と内羽根の革靴の図"><rect width="112" height="148" fill="#fff"/>${sole}<g class="fa"><path d="M36 42Q46 48 52 47L51 78Q38 82 27 74Q28 56 31 44Z M76 42Q66 48 60 47L61 78Q74 82 85 74Q84 56 81 44Z" fill="#7a2338" stroke="#fff" stroke-width="2"/>${lace}${cap}${t('外羽根')}</g><g class="fb"><path d="M52 46L55 76H57L60 46Z" fill="#7a2338"/><path d="M46 46L53 78Q56 82 59 78L66 46" fill="none" stroke="#fff" stroke-width="2"/>${lace}${cap}${t('内羽根')}</g></svg>`})();
 let ans=[],like=[],step=0;
 $('floor').src=IMG.shoeshop;
 const right=i=>ans[i]===Q[i].ok,score=()=>Q.filter((_,i)=>right(i)).length;
@@ -180,7 +183,7 @@ function draw(focus){
   $('copy').onclick=async e=>{const b=e.currentTarget,l=o.filter(i=>pr(i)<2);try{await navigator.clipboard.writeText(`大人のマナー検定：${n}／6問正解「${r}」\n`+(l.length?l:o).map(i=>`・${Q[i].i}（${Q[i].p}）`).join('\n'));b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}};
  }else{
   $('play').className=did?'done':'';
-  if(shown!==step){shown=step;$('pic').innerHTML=`<img src="${IMG[q.g]}" alt="${ALT[q.g]}" style="object-position:${q.o}">`+(q.g==='counter'?`<img class="sub" src="${IMG.watch}" alt="外した腕時計" style="object-position:50% 48%">`:'')}
+  if(shown!==step){shown=step;$('pic').innerHTML=`<img src="${IMG[q.g]}" alt="${ALT[q.g]}" style="object-position:${q.o}">`+(q.g==='counter'?`<img class="sub" src="${IMG.watch}" alt="外した腕時計" style="object-position:50% 48%">`:q.g==='shoeshop'?SHOE:'')}
   $('pic').querySelector('.mark')?.remove();
   if(did)$('pic').insertAdjacentHTML('beforeend',`<span class="mark" aria-hidden="true">${q.ok?'OK':'NG'}</span>`);
   $('ask').innerHTML=did?`<p class="scene">${q.f}｜${q.c}</p><h2 tabindex="-1" id="fo">${nb(q.q)}</h2><p class="v">${right(step)?'正解！':'残念！'}答えは${q.ok?'OK':'NG'}</p><p>${q.w}</p><div class="buy"><div><strong>${q.i}</strong><span>${q.p}</span><span>頼めること：${q.v}</span></div><button class="like" id="like" aria-pressed="${!!like[step]}">気になる</button></div><button class="fill" id="next">${step<5?'次の問題へ':'結果を見る'}</button>`:`<p class="scene">${q.f}｜${q.c}</p><h2 tabindex="-1" id="fo">${nb(q.q)}</h2><div class="pick"><button id="ok">OK</button><button id="ng">NG</button></div>`;
