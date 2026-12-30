@@ -87,8 +87,8 @@ button.fill:hover,a.fill:hover{background:var(--red);border-color:var(--red)}
 .memo li img{height:128px}
 .memo li strong{display:block;font:600 20px/1.5 var(--min)}.memo li span{display:block;font-size:14px;line-height:1.65;color:var(--sub)}
 .memo li em{font-style:normal;font-size:14px;font-weight:700}.memo li em.p{color:var(--red)}
-.acts{display:grid;gap:10px;margin-top:22px}
-@media(min-width:760px){.memo{padding:72px 28px}.memo ul{grid-template-columns:1fr 1fr}.memo li{grid-template-columns:150px 1fr}.memo li img{height:180px}.acts{grid-template-columns:repeat(3,1fr)}.rank div{padding-inline:28px}}
+.cta{display:inline-block;margin-top:18px;background:#fff;color:var(--ink);border-color:#fff}.acts{display:grid;gap:10px;margin-top:22px}.green{background:#067a3a;border-color:#067a3a;color:#fff}
+@media(min-width:760px){.memo{padding:72px 28px}.memo ul{grid-template-columns:repeat(3,1fr)}.memo li{grid-template-columns:1fr;align-content:start}.memo li img{height:180px}.acts{grid-template-columns:1fr 1fr}.rank div{padding-inline:28px}}
 
 .store{background:#f5eff0}
 .store>img{height:clamp(260px,46vw,520px);object-position:50% 45%}
@@ -101,23 +101,62 @@ button.fill:hover,a.fill:hover{background:var(--red);border-color:var(--red)}
 .store h3{font-size:22px}
 .free{margin-top:30px;font-weight:700}
 @media(min-width:760px){.store ol{grid-template-columns:repeat(4,1fr);gap:28px}}
+.store .hero{position:relative;color:#fff;background:var(--night);min-height:min(78svh,620px);display:flex;align-items:flex-end;overflow:hidden}
+.store .hero img{position:absolute;inset:0;height:100%;object-position:22% 40%}.store .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a111326 30%,#1a1113eb)}
+.store .hero .in{position:relative;z-index:1;width:100%;padding-block:120px 96px}.store .hero h2{font-size:clamp(38px,10vw,72px);line-height:1.3}.store .hero p{max-width:28em;margin-top:8px}
+.store>.in{padding-top:0}
+.ticket{position:relative;z-index:2;margin-top:-64px;background:#fff;box-shadow:0 14px 40px #1a111333;display:grid}
+.ticket .l{background:var(--red);color:#fff;padding:26px 24px}.ticket .l p{font-size:15px}.ticket .l strong{display:block;font:600 clamp(30px,8vw,46px)/1.35 var(--min);margin:2px 0 14px}
+.ticket ul{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:4px 28px;font-size:15px}.ticket li{border:0!important;padding:0!important;white-space:nowrap}.ticket ul b{font:600 18px var(--min);margin-right:6px}
+.ticket .r{position:relative;padding:26px 24px;border-top:2px dashed var(--line)}.ticket .r::before,.ticket .r::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#f5eff0;top:-14px}.ticket .r::before{left:-13px}.ticket .r::after{right:-13px}
+.ticket .r h3{font-size:19px;margin-bottom:8px}.ticket dl{margin:0;display:grid;gap:8px}.ticket dt{font-size:14px;color:var(--sub)}.ticket dd{margin:0;font:600 19px/1.5 var(--min)}.ticket .r>p{margin-top:14px;font-size:14px;font-weight:700;color:var(--red)}
+.can{font-size:clamp(26px,5vw,40px)!important;margin:52px 0 16px}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px;scroll-padding-inline:20px}
+.cards li{flex:0 0 76%;max-width:320px;scroll-snap-align:start;border:0!important;padding:0!important;background:#fff}.cards img{height:230px}.cards h4{font:600 21px/1.45 var(--min);margin:14px 16px 4px}.cards p{margin:0 16px 20px;font-size:15px;line-height:1.7}
+@media(min-width:760px){.ticket{grid-template-columns:1.15fr 1fr}.ticket .l,.ticket .r{padding:36px}.ticket .r{border-top:0;border-left:2px dashed var(--line)}.ticket .r::before{left:-14px;top:-13px}.ticket .r::after{left:-14px;right:auto;top:auto;bottom:-13px}.cards{margin-inline:0;padding-inline:0;gap:20px}.cards li{flex:1 1 0;max-width:none}.cards img{height:280px}}
+.line{background:#e3f1e7}
+.line .in{display:grid;gap:34px;padding-block:clamp(44px,6vw,80px)}
+.line h2{font-size:clamp(30px,5.4vw,50px);line-height:1.35}.line .lead{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{min-height:46px;padding:6px 18px;background:#fff;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:66px;border:0;border-radius:33px;background:#067a3a;color:#fff;font-size:20px;font-weight:700}
+.add:hover{background:#05662f}.demo{margin-top:10px;font-size:14px;font-weight:700;min-height:1.8em}
+.phone{width:100%;max-width:360px;margin:auto;border:8px solid var(--ink);border-radius:34px;overflow:hidden;background:#c4d6e2}
+.phone .bar{background:#fff;font-weight:700;text-align:center;padding:10px}.phone .img{font-size:13px;text-align:center;padding:4px 0 10px}
+.talk{display:grid;gap:10px;padding:16px 14px;min-height:250px;align-content:start}
+.talk p{background:#fff;border-radius:4px 18px 18px;padding:10px 14px;font-size:15px;line-height:1.65;max-width:92%;justify-self:start}
+@media(min-width:760px){.line .in{grid-template-columns:1.2fr 1fr;align-items:center}}
 footer{background:var(--night);color:#e4d9db;font-size:14px;padding:30px 0 40px}
 footer p+p,footer details{margin-top:8px}footer a{color:#fff}footer li{padding:3px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline}
 </style>
-<section class="store" id="store"><img id="floor" alt="革靴の並ぶ売り場で、店員に相談する人" loading="lazy"><div class="in">
-  <h2>気になったら、<span class="nb">売り場で試せる。</span></h2>
-  <p class="lead">どの問題にも、助けてくれるモノと、売り場で頼めるサービスがあります。クイズのメモを持って、気になる売り場へどうぞ。</p>
-  <ol>
-    <li><h3>見て気づく</h3>特設スペースのマネキンや小物から、NGを探します。</li>
-    <li><h3>答えて知る</h3>正答数でランクを認定。検定賞がもらえます。</li>
-    <li><h3>触って選ぶ</h3>検定賞を持って売り場へ。比べたり、相談したりできます。</li>
-    <li><h3>自分らしく仕上げる</h3>採寸やお直し、名入れなど、買ったあとまでお手伝いします。</li>
-  </ol>
-  <p class="free">参加無料。購入しなくても参加できます。<span class="nb">開催日と会場は検討中です。</span></p>
+<section class="store" id="store" hidden>
+  <div class="hero"><img data-i="tailor" alt="特設会場に並ぶマネキンのイメージ"><div class="in"><h2>この続きは、<span class="nb">特設会場で。</span></h2><p>このクイズは、ほんの入口です。会場では、等身大のマネキンで「どこがNG？」に挑戦できます。</p></div></div>
+  <div class="in">
+    <div class="ticket" id="ticket"></div>
+    <h3 class="can">会場でできること</h3>
+    <ul class="cards" tabindex="0" aria-label="会場でできること">
+      <li><img data-i="tailor" style="object-position:22% 50%" alt=""><h4>マネキンの間違い探し</h4><p>結婚式や就活の装いを上から下まで見て、NGを見つけます。</p></li>
+      <li><img data-i="letter" style="object-position:50% 65%" alt=""><h4>称号と結果カード</h4><p>着こなしマスターなどの称号と、得意な分野、伸びしろがわかります。</p></li>
+      <li><img data-i="shoeshop" style="object-position:20% 50%" alt=""><h4>本物を試す、比べる</h4><p>内羽根と外羽根のはき比べなど、違いを自分で確かめられます。</p></li>
+      <li><img data-i="watch" style="object-position:50% 48%" alt=""><h4>予算から相談する</h4><p>くわしいスタッフが、好みと使う場面に合わせて選びます。</p></li>
+    </ul>
+    <p class="free">参加も、相談も、試着も無料。友だちや家族と一緒にどうぞ。</p>
+  </div>
+</section>
+<section class="line" id="line" hidden><div class="in">
+  <div>
+    <h2>次の「はじめて」も、<span class="nb">LINEでお手伝い。</span></h2>
+    <p class="lead">気になる場面を選ぶと、合わせた情報だけをお届けします。</p>
+    <div class="chips" id="chips"></div>
+    <button class="add" id="add" aria-expanded="false"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 4C8.8 4 3 8.7 3 14.5c0 3.6 2.3 6.8 5.8 8.7L8 28l5.6-3.2c.8.1 1.6.2 2.4.2 7.2 0 13-4.7 13-10.5S23.2 4 16 4Z" fill="#fff"/><path d="M10 14.5h.1M16 14.5h.1M22 14.5h.1" stroke="#067a3a" stroke-width="3.600" stroke-linecap="round"/></svg>LINEはこちら</button>
+    <p class="demo" id="demo" role="status"></p>
+  </div>
+  <div class="phone" aria-label="LINEで届く内容のイメージ"><p class="bar">大人のマナー検定</p><div class="talk" id="talk"></div><p class="img">トーク画面のイメージ</p></div>
 </div></section>
 <footer><div class="in">
-  <p>グループ6「大人のマナー検定」グループワーク発表用の仮イメージです。企業の公式サイトではなく、企画、商品、サービスの内容はすべて提案段階の案です。写真はイメージで、写っている商品やブランドは企画と関係ありません。</p>
+  <p>グループ6「大人のマナー検定」グループワーク発表用の仮イメージです。企業の公式サイトではなく、企画、商品、サービスの内容はすべて提案段階の案です。LINEの画面とボタンも見た目だけの見本です。写真はイメージで、写っている商品やブランドは企画と関係ありません。</p>
   <p>マナーは地域や相手、場所によって異なる場合があります。</p>
   <details><summary>解説の参考にしたページ</summary><ul>
     <li><a href="https://dime.jp/genre/359377/">服装：ネクタイの柄（@DIME）</a></li>
@@ -163,24 +202,33 @@ const Q=[
 const SHOE=(()=>{const sole='<path d="M56 8Q82 8 84 40Q86 62 88 82Q88 118 56 118Q24 118 24 82Q26 62 28 40Q30 8 56 8Z" fill="#33272a"/><path d="M56 16Q74 16 75 38Q70 46 56 46Q42 46 37 38Q38 16 56 16Z" fill="#8b6f5c"/>',lace='<path d="M48 52H64M48 60H64M48 68H64" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',cap='<path d="M27 98Q56 88 85 98" fill="none" stroke="#a08c8f" stroke-width="2"/>',t=(x)=>`<text x="56" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#231a1c">${x}</text>`;
  return`<svg class="sub fig" viewBox="0 0 112 148" role="img" aria-label="外羽根と内羽根の革靴の図"><rect width="112" height="148" fill="#fff"/>${sole}<g class="fa"><path d="M36 42Q46 48 52 47L51 78Q38 82 27 74Q28 56 31 44Z M76 42Q66 48 60 47L61 78Q74 82 85 74Q84 56 81 44Z" fill="#7a2338" stroke="#fff" stroke-width="2"/>${lace}${cap}${t('外羽根')}</g><g class="fb"><path d="M52 46L55 76H57L60 46Z" fill="#7a2338"/><path d="M46 46L53 78Q56 82 59 78L66 46" fill="none" stroke="#fff" stroke-width="2"/>${lace}${cap}${t('内羽根')}</g></svg>`})();
 let ans=[],like=[],step=0;
-$('floor').src=IMG.shoeshop;
+for(const i of document.querySelectorAll('[data-i]'))if(i.tagName==='IMG')i.src=IMG[i.dataset.i];
+// LINE風の見た目だけ。実際のLINEにはつながらない
+const TOPIC=[['就活・入社','入社式の準備、スーツの採寸と靴選びを同じ日に相談できます。'],['結婚式','お呼ばれの前に。ご祝儀袋の選び方と書き方をまとめました。'],['贈り物','相手と用途に合わせた手土産選び、相談会のご案内です。'],['季節のごあいさつ','お歳暮やお中元の時期に合わせて、掛け紙の選び方をお届けします。']];
+let pickT=[1];
+const chat=()=>{$('chips').innerHTML=TOPIC.map((t,i)=>`<button data-i="${i}" aria-pressed="${pickT.includes(i)}">${t[0]}</button>`).join('');
+ $('talk').innerHTML='<p>友だち追加ありがとうございます。選んだ場面の情報をお届けします。</p>'+pickT.map(i=>`<p>${TOPIC[i][1]}</p>`).join('');
+ for(const b of $('chips').children)b.onclick=()=>{const i=+b.dataset.i;pickT=pickT.includes(i)?pickT.filter(x=>x!==i):[...pickT,i].slice(-3);chat();$('chips').children[i].focus()}};
+chat();
+$('add').onclick=()=>{$('add').setAttribute('aria-expanded','true');$('demo').textContent='発表用のイメージです。実際のLINEにはつながりません。'};
 const right=i=>ans[i]===Q[i].ok,score=()=>Q.filter((_,i)=>right(i)).length;
 const nb=t=>t.split('|').map(x=>`<span class="nb">${x}</span>`).join('');
-const rank=n=>n===6?['マナー達人','全問正解。次は売り場で、本番の検定に挑戦を。']:n>=4?['マナー上級','あと少しで達人です。']:n>=2?['マナー中級','意外と知らないこと、ありましたね。']:['マナー入門','今日知ったことが、明日から役に立ちます。'];
+const rank=n=>n===6?['マナー達人','全問正解。本番の検定でも、満点をねらえそうです。']:n>=4?['マナー上級','あと少しで達人です。']:n>=2?['マナー中級','意外と知らないこと、ありましたね。']:['マナー入門','今日知ったことが、明日から役に立ちます。'];
 let shown=-1;
 function draw(focus){
  const end=step>=Q.length,q=Q[Math.min(step,5)],did=!end&&ans[step]!=null;
- $('play').hidden=end;$('result').hidden=!end;$('top').classList.toggle('q',!end);
+ $('play').hidden=end;$('store').hidden=$('line').hidden=!end;$('result').hidden=!end;$('top').classList.toggle('q',!end);
  $('count').textContent=end?'結果':`${step+1}問目／全6問`;
  $('dots').innerHTML=Q.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
  if(end){
   shown=-1;
   const n=score(),[r,m]=rank(n),pr=i=>like[i]?0:right(i)?2:1,o=[0,1,2,3,4,5].sort((a,b)=>pr(a)-pr(b)||a-b);
-  $('result').innerHTML=`<div class="rank"><img src="${IMG.table}" alt=""><div><b>${n}</b><small>／6問正解</small><h2 tabindex="-1" id="fo">${r}</h2><p>${m}</p></div></div>
-  <div class="memo"><h3>あなたのお買いものメモ</h3><p>気になるものと、間違えたものから順に並べました。</p><ul>${o.map(i=>{const q=Q[i];return`<li><img src="${IMG[q.g==='counter'?'watch':q.g]}" alt="" style="object-position:${q.g==='counter'?'50% 48%':q.o}"><div><em class="${like[i]||!right(i)?'p':''}">${like[i]?'気になる':right(i)?q.t:'間違えた問題'}</em><strong>${q.i}</strong><span>${q.p}</span><span>頼めること：${q.v}</span></div></li>`}).join('')}</ul>
-  <div class="acts"><a class="btn fill" href="#store">お店の検定を見る</a><button id="copy">メモをコピー</button><button id="again">もう一度挑戦する</button></div></div>`;
+  $('result').innerHTML=`<div class="rank"><img src="${IMG.table}" alt=""><div><b>${n}</b><small>／6問正解</small><h2 tabindex="-1" id="fo">${r}</h2><p>${m}</p><a class="btn cta" href="#store">続きは特設会場で</a></div></div>
+  <div class="memo"><h3>会場で見たいものメモ</h3><p>気になるものと、間違えたものから選びました。</p><ul>${o.slice(0,3).map(i=>{const q=Q[i];return`<li><img src="${IMG[q.g==='counter'?'watch':q.g]}" alt="" style="object-position:${q.g==='counter'?'50% 48%':q.o}"><div><em class="${like[i]||!right(i)?'p':''}">${like[i]?'気になる':right(i)?'正解：'+q.f:'伸びしろ：'+q.f}</em><strong>${q.i}</strong><span>${q.p}</span><span>頼めること：${q.v}</span></div></li>`}).join('')}</ul>
+  <div class="acts"><a class="btn fill" href="#store">特設会場を見る</a><a class="btn green" href="#line">LINEはこちら</a><button id="copy">結果をコピーしてシェア</button><button id="again">もう一度挑戦する</button></div></div>`;
+  $('ticket').innerHTML=`<div class="l"><p>マナー検定 ご招待状</p><strong><span class="nb">${r}の</span><span class="nb">あなたへ</span></strong><ul>${Q.map((q,i)=>`<li><b>${right(i)?'○':'△'}</b>${q.f}</li>`).join('')}</ul></div><div class="r"><h3>会場から回りたい売り場</h3><dl>${o.slice(0,2).map(i=>`<div><dt>${Q[i].i}</dt><dd>${Q[i].p}</dd></div>`).join('')}</dl><p>会場で本番の検定に挑戦すると、称号と結果カードがもらえます。</p></div>`;
   $('again').onclick=()=>{ans=[];like=[];step=0;draw(1)};
-  $('copy').onclick=async e=>{const b=e.currentTarget,l=o.filter(i=>pr(i)<2);try{await navigator.clipboard.writeText(`大人のマナー検定：${n}／6問正解「${r}」\n`+(l.length?l:o).map(i=>`・${Q[i].i}（${Q[i].p}）`).join('\n'));b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}};
+  $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`大人でも意外と知らないマナークイズ、6問中${n}問正解で「${r}」でした！\n#大人のマナー検定\nhttps://mannertest.github.io/Quiz/index.html`);b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}};
  }else{
   $('play').className=did?'done':'';
   if(shown!==step){shown=step;$('pic').innerHTML=`<img src="${IMG[q.g]}" alt="${ALT[q.g]}" style="object-position:${q.o}">`+(q.g==='counter'?`<img class="sub" src="${IMG.watch}" alt="外した腕時計" style="object-position:50% 48%">`:q.g==='shoeshop'?SHOE:'')}
